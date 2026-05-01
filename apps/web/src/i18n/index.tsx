@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { en } from './locales/en';
 import { fa } from './locales/fa';
+import { ko } from './locales/ko';
 import { ptBR } from './locales/pt-BR';
 import { ru } from './locales/ru';
 import { zhCN } from './locales/zh-CN';
@@ -24,6 +25,7 @@ type DictKey = keyof Dict;
 
 const DICTS: Record<Locale, Dict> = {
   'en': en,
+  'ko': ko,
   'zh-CN': zhCN,
   'zh-TW': zhTW,
   'pt-BR': ptBR,
@@ -33,11 +35,11 @@ const DICTS: Record<Locale, Dict> = {
 
 const LS_KEY = 'open-design:locale';
 
-// First-run default is English. We honor an explicit user pick saved to
+// First-run default is Korean. We honor an explicit user pick saved to
 // localStorage but never auto-detect from `navigator.language`, so the
 // initial experience is consistent and predictable.
 function detectInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return 'ko';
   try {
     const stored = window.localStorage.getItem(LS_KEY);
     if (stored && (LOCALES as string[]).includes(stored)) {
@@ -46,7 +48,7 @@ function detectInitialLocale(): Locale {
   } catch {
     /* ignore */
   }
-  return 'en';
+  return 'ko';
 }
 
 interface I18nContextValue {

@@ -119,7 +119,7 @@ export function SettingsDialog({
         </header>
 
         <div className="modal-body">
-          <aside className="settings-sidebar" aria-label="Settings sections">
+          <aside className="settings-sidebar" aria-label={t('settings.sectionsAria')}>
             <button
               type="button"
               className={`settings-nav-item${activeSection === 'execution' ? ' active' : ''}`}
@@ -139,7 +139,7 @@ export function SettingsDialog({
               <Icon name="image" size={18} />
               <span>
                 <strong>{t('settings.mediaProviders')}</strong>
-                <small>Image / video / audio</small>
+                <small>{t('settings.mediaProvidersTypeHint')}</small>
               </span>
             </button>
             <button
@@ -415,7 +415,7 @@ export function SettingsDialog({
                 />
               </label>
               <label className="field">
-                <span className="field-label">Quick fill provider</span>
+                <span className="field-label">{t('settings.quickFillProvider')}</span>
                 <select
                   value=""
                   onChange={(e) => {
@@ -426,7 +426,7 @@ export function SettingsDialog({
                     }
                   }}
                 >
-                  <option value="">— choose a provider —</option>
+                  <option value="">{t('settings.quickFillChoose')}</option>
                   {KNOWN_PROVIDERS.map((p, i) => (
                     <option key={i} value={i}>{p.label}</option>
                   ))}
@@ -588,7 +588,9 @@ function MediaProvidersSection({
                 </div>
                 <div className="media-provider-badges">
                   <span className={`media-provider-badge ${provider.integrated ? 'integrated' : 'unsupported'}`}>
-                    {provider.integrated ? 'Integrated' : 'Unsupported'}
+                    {provider.integrated
+                      ? t('settings.mediaProviderIntegrated')
+                      : t('settings.mediaProviderUnsupported')}
                   </span>
                   {configured ? (
                     <span className="media-provider-badge on">

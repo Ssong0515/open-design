@@ -1,11 +1,12 @@
 // Supported UI locales. Adding a new locale requires creating a new
 // dictionary in `./locales/` and registering it in `./index.tsx`.
-export type Locale = 'en' | 'zh-CN' | 'zh-TW' | 'pt-BR' | 'ru' | 'fa';
+export type Locale = 'en' | 'ko' | 'zh-CN' | 'zh-TW' | 'pt-BR' | 'ru' | 'fa';
 
-export const LOCALES: Locale[] = ['en', 'zh-CN', 'zh-TW', 'pt-BR', 'ru', 'fa'];
+export const LOCALES: Locale[] = ['en', 'ko', 'zh-CN', 'zh-TW', 'pt-BR', 'ru', 'fa'];
 
 export const LOCALE_LABEL: Record<Locale, string> = {
   'en': 'English',
+  'ko': '한국어',
   'zh-CN': '简体中文',
   'zh-TW': '繁體中文',
   'pt-BR': 'Português (Brasil)',
@@ -97,6 +98,7 @@ export interface Dict {
   'settings.noAgentSelected': string;
   'settings.language': string;
   'settings.languageHint': string;
+  'settings.sectionsAria': string;
   'settings.modelPicker': string;
   'settings.reasoningPicker': string;
   'settings.modelPickerHint': string;
@@ -105,13 +107,18 @@ export interface Dict {
   'settings.modelCustomPlaceholder': string;
   'settings.mediaProviders': string;
   'settings.mediaProvidersHint': string;
+  'settings.mediaProvidersTypeHint': string;
   'settings.mediaProviderApiKey': string;
   'settings.mediaProviderBaseUrl': string;
   'settings.mediaProviderConfigured': string;
+  'settings.mediaProviderIntegrated': string;
+  'settings.mediaProviderUnsupported': string;
   'settings.mediaProviderUnset': string;
   'settings.mediaProviderClear': string;
   'settings.mediaProviderPlaceholder': string;
   'settings.mediaProviderBaseUrlPlaceholder': string;
+  'settings.quickFillProvider': string;
+  'settings.quickFillChoose': string;
 
   // Entry view / tabs
   'entry.tabDesigns': string;
@@ -129,6 +136,8 @@ export interface Dict {
   'newproj.tabDeck': string;
   'newproj.tabTemplate': string;
   'newproj.tabOther': string;
+  'newproj.scrollTypesLeft': string;
+  'newproj.scrollTypesRight': string;
   'newproj.titlePrototype': string;
   'newproj.titleDeck': string;
   'newproj.titleTemplate': string;
@@ -179,6 +188,11 @@ export interface Dict {
   'newproj.surfaceAudio': string;
   'newproj.modelLabel': string;
   'newproj.aspectLabel': string;
+  'newproj.aspectSquare': string;
+  'newproj.aspectLandscape': string;
+  'newproj.aspectPortrait': string;
+  'newproj.aspectWide': string;
+  'newproj.aspectTall': string;
   'newproj.imageStyleLabel': string;
   'newproj.imageStylePlaceholder': string;
   'newproj.videoLengthLabel': string;

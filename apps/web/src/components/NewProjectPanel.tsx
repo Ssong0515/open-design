@@ -235,7 +235,7 @@ export function NewProjectPanel({
           type="button"
           className={`newproj-tabs-arrow left${tabScroll.left ? '' : ' hidden'}`}
           onClick={() => scrollTabs(-1)}
-          aria-label="Scroll project types left"
+          aria-label={t('newproj.scrollTypesLeft')}
           tabIndex={tabScroll.left ? 0 : -1}
         >
           <Icon name="chevron-left" size={16} strokeWidth={2} />
@@ -258,7 +258,7 @@ export function NewProjectPanel({
           type="button"
           className={`newproj-tabs-arrow right${tabScroll.right ? '' : ' hidden'}`}
           onClick={() => scrollTabs(1)}
-          aria-label="Scroll project types right"
+          aria-label={t('newproj.scrollTypesRight')}
           tabIndex={tabScroll.right ? 0 : -1}
         >
           <Icon name="chevron-right" size={16} strokeWidth={2} />
@@ -1117,6 +1117,7 @@ function MediaModelCards({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const t = useT();
   const groups: Array<{
     providerId: string;
     providerLabel: string;
@@ -1155,10 +1156,10 @@ function MediaModelCards({
               <span>{group.providerLabel}</span>
               <span className={`newproj-provider-badge ${group.status}`}>
                 {group.status === 'configured'
-                  ? 'Configured'
+                  ? t('settings.mediaProviderConfigured')
                   : group.status === 'integrated'
-                    ? 'Integrated'
-                    : 'Unsupported'}
+                    ? t('settings.mediaProviderIntegrated')
+                    : t('settings.mediaProviderUnsupported')}
               </span>
             </div>
             <div className="newproj-model-grid">
@@ -1191,12 +1192,13 @@ function AspectCards({
   value: MediaAspect;
   onChange: (value: MediaAspect) => void;
 }) {
+  const t = useT();
   const labels: Record<MediaAspect, string> = {
-    '1:1': 'Square',
-    '16:9': 'Landscape',
-    '9:16': 'Portrait',
-    '4:3': 'Wide',
-    '3:4': 'Tall',
+    '1:1': t('newproj.aspectSquare'),
+    '16:9': t('newproj.aspectLandscape'),
+    '9:16': t('newproj.aspectPortrait'),
+    '4:3': t('newproj.aspectWide'),
+    '3:4': t('newproj.aspectTall'),
   };
   return (
     <div className="newproj-media-field">
